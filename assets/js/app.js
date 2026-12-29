@@ -220,7 +220,7 @@
 
   /* ---------- HOME ---------- */
   function renderHome() {
-    var bs = branches(), sv = services(), open = bs.filter(openToday)[0], nb = nextFree(open || bs[0]);
+    var bs = branches(), sv = services(), open = bs.filter(openToday)[0], nb = bs.map(nextFree).filter(Boolean).sort(function (a, b) { return (a.date + a.times[0]) < (b.date + b.times[0]) ? -1 : 1; })[0];
     var h = '<section class="hero"><div class="wrap"><div class="rv">' +
       '<div class="eyebrow">' + t('heroEy') + '</div><h1>' + t('heroH') + '</h1><p class="lead">' + t('heroP') + '</p>' +
       '<div class="cta"><button class="btn btn-pri" data-book>' + ICON.book + t('bookNow') + '</button><a class="btn btn-ghost" href="tel:' + C.phone + '">' + ICON.phone + t('call') + '</a></div>' +
@@ -560,7 +560,7 @@
   function moveLens() { var i = VIEWS.indexOf(cur); $('#lens').style.width = 'calc((100% - 12px)/5)'; $('#lens').style.transform = 'translate3d(' + (root.dir === 'ltr' ? 1 : -1) * i * 100 + '%,0,0)'; }
   function paintCount() { var n = bookings().filter(function (b) { return b.src === 'web' && (b.status === 'new' || b.status === 'conf') && b.date >= iso(new Date()); }).length; var c = $('#tabs .cnt'); if (c) { c.textContent = nf(n); c.classList.toggle('show', n > 0); } }
   function go(v, noScroll) {
-    if (v === 'book') { startBooking(); return; }
+    if (v === 'book') { if (!$('.view.on')) go('home', true); startBooking(); return; }
     if (VIEWS.indexOf(v) < 0) v = 'home';
     cur = v; $$('.view').forEach(function (el) { el.classList.toggle('on', el.id === 'v-' + v); });
     if (v === 'appts') renderAppts(); if (v === 'team') renderTeam();
@@ -568,6 +568,7 @@
     paintNav(); if (!noScroll) scrollTo({ top: 0, behavior: 'instant' in document.documentElement.style ? 'instant' : 'auto' }); reveal();
   }
   document.addEventListener('click', function (e) { var b = e.target.closest('[data-tab]'); if (b) go(b.dataset.tab); });
+  addEventListener('hashchange', function () { var h = location.hash.replace('#', '').split('/'); if (h[0] === 'team') ROLE = h[1] || 'pick'; if (h[0] === 'book') { startBooking(); return; } if ($('#sheet').classList.contains('show')) closeSheet(); go(h[0] || 'home'); });
   var lastY = 0, tick = false;
   addEventListener('scroll', function () { if (tick) return; tick = true; requestAnimationFrame(function () { var y = scrollY; $('#top').classList.toggle('scrolled', y > 8); var d = $('#dock'); if (y > lastY + 8 && y > 240) d.classList.add('compact'); else if (y < lastY - 8) d.classList.remove('compact'); lastY = y; tick = false; }); }, { passive: true });
 

@@ -1,5 +1,5 @@
 // Change this name on every release.
-const C='almasa-v1';
+const C='almasa-v2';
 const CORE=['./','index.html','manifest.webmanifest','assets/css/style.css','assets/js/data.js','assets/js/brand.js','assets/js/app.js','assets/js/pwa.js','assets/fonts/ibm-plex-sans-arabic-400-arabic.woff2','assets/fonts/ibm-plex-sans-arabic-600-arabic.woff2','assets/img/icon.svg','assets/img/wordmark.svg','assets/img/logo-horizontal.svg','assets/icons/icon-192.png','assets/icons/favicon-32.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('almasa-')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

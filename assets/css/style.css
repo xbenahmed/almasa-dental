@@ -113,7 +113,7 @@ h3{font-size:18px;font-weight:600}
 .err{color:var(--bad);font-size:13px;min-height:0}
 
 /* cards grid */
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));margin-top:22px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));margin-top:22px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow-s);position:relative}
 .svc{display:flex;flex-direction:column;gap:8px;cursor:pointer;transition:transform .2s,box-shadow .2s;text-align:start;width:100%;font:inherit;color:inherit}
 .svc:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
@@ -125,7 +125,7 @@ h3{font-size:18px;font-weight:600}
 .note{font-size:13px;color:var(--mute);margin-top:12px}
 
 /* steps */
-.steps{counter-reset:s;display:grid;gap:12px;margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.steps{counter-reset:s;display:grid;gap:12px;margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
 .steps .card{padding-top:52px}
 .steps .card::before{counter-increment:s;content:counter(s);position:absolute;top:16px;inset-inline-start:18px;width:28px;height:28px;border-radius:9px;background:var(--pri);color:var(--pri-ink);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;transform:rotate(45deg)}
 .steps .card p{margin:4px 0 0;color:var(--mute);font-size:14.5px}
@@ -194,14 +194,14 @@ footer .demo{display:inline-block;margin-top:10px;padding:6px 12px;border-radius
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 .empty{text-align:center;padding:36px 18px;color:var(--mute)}
 .empty img{width:70px;margin:0 auto 12px;opacity:.85}
-.tiles{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));margin-top:16px}
+.tiles{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));margin-top:16px}
 .tile{display:flex;gap:12px;align-items:center;text-align:start;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:16px;width:100%}
 .tile svg{width:26px;height:26px;color:var(--pri);flex:none}
 .tile b{display:block}
 .tile small{color:var(--mute);font-size:13px}
 
 /* team portal */
-.roles{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:18px}
+.roles{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));margin-top:18px}
 .role{text-align:start;width:100%;border:1px solid var(--line);background:var(--card);border-radius:24px;padding:20px;display:grid;gap:8px;transition:transform .2s,box-shadow .2s}
 .role:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
 .role .ic{width:52px;height:52px;border-radius:18px;background:var(--soft);display:flex;align-items:center;justify-content:center;color:var(--pri)}
@@ -219,7 +219,7 @@ footer .demo{display:inline-block;margin-top:10px;padding:6px 12px;border-radius
 .kpi b{display:block;font-size:26px;font-weight:600;line-height:1.3}
 .cols{display:grid;gap:14px;margin-top:14px}
 @media(min-width:960px){.cols{grid-template-columns:1.5fr 1fr}}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px}
+.panel{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px}
 .panel>h3{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:16px}
 .rowi{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
 .rowi:first-of-type{border-top:0}
@@ -239,8 +239,8 @@ footer .demo{display:inline-block;margin-top:10px;padding:6px 12px;border-radius
 .demo-bar::before{content:"";width:8px;height:8px;background:var(--warn);transform:rotate(45deg);flex:none}
 
 /* odontogram */
-.teeth{display:grid;grid-template-columns:repeat(16,1fr);gap:3px;direction:ltr;margin:6px 0}
-.tooth{aspect-ratio:3/4;border-radius:7px 7px 10px 10px;border:1px solid var(--line);background:var(--bg);font-size:10px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:2px;color:var(--mute);position:relative}
+.teeth{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px;direction:ltr;margin:6px 0}
+.tooth{min-width:0;font-size:9px!important;aspect-ratio:3/4;border-radius:7px 7px 10px 10px;border:1px solid var(--line);background:var(--bg);font-size:10px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:2px;color:var(--mute);position:relative}
 .tooth.lo{border-radius:10px 10px 7px 7px;align-items:flex-start;padding:2px 0 0}
 .tooth[data-s=caries]{background:color-mix(in srgb,var(--bad) 22%,var(--bg));border-color:var(--bad)}
 .tooth[data-s=filled]{background:color-mix(in srgb,var(--pri) 22%,var(--bg));border-color:var(--pri)}
@@ -288,7 +288,7 @@ footer .demo{display:inline-block;margin-top:10px;padding:6px 12px;border-radius
 .grab{width:42px;height:5px;border-radius:3px;background:var(--line);margin:10px auto 0;flex:none}
 .sh-h{display:flex;align-items:center;justify-content:space-between;padding:8px 18px 6px;flex:none;gap:10px}
 .sh-h h3{font-size:18px}
-.sh-b{overflow-y:auto;overscroll-behavior:contain;padding:6px 18px 18px;flex:1}
+.sh-b{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:6px 18px 18px;flex:1}
 .sh-f{padding:12px 18px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);flex:none;display:flex;gap:10px}
 .sh-f .btn{flex:1}
 
@@ -372,3 +372,6 @@ footer .demo{display:inline-block;margin-top:10px;padding:6px 12px;border-radius
 
 @media print{.top,.dock,.toast,.upd,footer,.intro,.scrim{display:none!important}.sheet{position:static;transform:none;box-shadow:none;max-height:none;width:100%}main{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.intro .i-word{clip-path:none}.intro .i-gem path,.intro .i-lat span,.intro .i-sub{opacity:1}}
+
+#planS{min-width:0}
+.cols>*{min-width:0}
