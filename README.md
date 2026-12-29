@@ -10,4 +10,4 @@ Static site, no build step: open `index.html`. Works on GitHub Pages and install
 - Team portal (`#team`): reception (today's schedule, confirm, remind, arrivals, queue, walk-ins), doctor (queue, patient file with tooth chart, treatment plan, notes, printable prescription), admin (KPIs, 14-day chart, prices and hours editors that update the site, team, WhatsApp template, CSV export). Demo data, saved on the device only.
 - Light and dark mode, Arabic and English, floating liquid-glass bottom bar, logo intro once per session.
 
-Release rule: change the cache name in `sw.js` on every release.
+Release rule: change the cache name in `sw.js` and the `?v=` numbers in `index.html` on every release.
