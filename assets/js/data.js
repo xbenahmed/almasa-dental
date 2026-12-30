@@ -4,6 +4,8 @@ window.CLINIC = {
   whatsapp: '201021248809',
   phone: '+201021248809',
   // Sample photos (Unsplash License), teeth and clinic only. Replace with the clinic's own photos.
+  // Patient file login: true = mobile + 4-digit code printed on the prescription; false = mobile only.
+  loginNeedsCode: true,
   imgBase: 'https://images.unsplash.com/photo-',
   hero: '1629909613654-28e377c37b09',
   room: '1598256989800-fe5f95da9787',
