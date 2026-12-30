@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>روشتة عيادة الماسة · A5</title>
+<style>
+@font-face{font-family:Plex;src:url(../assets/fonts/ibm-plex-sans-arabic-400-arabic.woff2) format('woff2');font-weight:400;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+0660-0669}
+@font-face{font-family:Plex;src:url(../assets/fonts/ibm-plex-sans-arabic-500-arabic.woff2) format('woff2');font-weight:500;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+0660-0669}
+@font-face{font-family:Plex;src:url(../assets/fonts/ibm-plex-sans-arabic-600-arabic.woff2) format('woff2');font-weight:600;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+0660-0669}
+@font-face{font-family:Plex;src:url(../assets/fonts/ibm-plex-sans-arabic-400-latin.woff2) format('woff2');font-weight:400;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Plex;src:url(../assets/fonts/ibm-plex-sans-arabic-600-latin.woff2) format('woff2');font-weight:600;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Jost;src:url(../assets/fonts/jost-300-latin.woff2) format('woff2');font-weight:300}
+@page{size:A5;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;background:#E9EEF3}
+body{font-family:Plex,system-ui,sans-serif;color:#0E2A47;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:148mm;height:210mm;background:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;padding:9mm 9mm 0;transform-origin:top center}
+.page::before{content:"";position:absolute;inset:0;background:url(../assets/img/icon.svg) center 58% / 74mm no-repeat;opacity:.045;pointer-events:none}
+.corner{position:absolute;width:46mm;height:46mm;border-radius:50%;background:radial-gradient(circle,rgba(95,205,228,.16),rgba(95,205,228,0) 70%);top:-20mm;left:-18mm}
+.hd{display:grid;grid-template-columns:1fr 30mm 1fr;align-items:center;gap:3mm;position:relative}
+.ar .n{font-size:15.5pt;font-weight:600;color:#0E3A66;line-height:1.25}
+.ar .t{font-size:8.6pt;color:#1A8F9A;font-weight:500;margin-top:1mm}
+.en{direction:ltr;text-align:left}
+.en .n{font-family:Jost,sans-serif;font-weight:300;font-size:9.4pt;letter-spacing:.16em;text-transform:uppercase;color:#0E3A66;line-height:1.4}
+.en .t{font-family:Jost,sans-serif;font-weight:300;font-size:7pt;letter-spacing:.12em;text-transform:uppercase;color:#4E8FA8;margin-top:1mm}
+.logo{display:block;width:30mm;height:auto;margin:0 auto}
+.rule{position:relative;height:5mm;margin:3.5mm 0 3mm}
+.rule::before{content:"";position:absolute;top:50%;left:0;right:0;height:.25mm;background:linear-gradient(90deg,rgba(46,159,214,0),#5FCDE4 18%,#2E9FD6 50%,#5FCDE4 82%,rgba(46,159,214,0))}
+.rule i{position:absolute;top:50%;left:50%;width:2.6mm;height:2.6mm;background:#fff;border:.3mm solid #2E9FD6;transform:translate(-50%,-50%) rotate(45deg)}
+.pt{display:grid;grid-template-columns:1fr 20mm 30mm;gap:4mm;font-size:9pt;color:#4A6378;position:relative}
+.pt div{display:flex;gap:1.5mm;align-items:baseline;white-space:nowrap}
+.pt b{flex:1;font-weight:500;color:#0E2A47;border-bottom:.25mm dotted #9DB8C9;padding:0 1mm .6mm;font-size:9.6pt}
+.dx{font-size:9pt;color:#4A6378;margin-top:3mm;display:flex;gap:1.5mm;position:relative}
+.dx b{flex:1;border-bottom:.25mm dotted #9DB8C9}
+.body{flex:1;position:relative;margin-top:4mm}
+.rx{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:30pt;line-height:1;color:#2E9FD6;direction:ltr;text-align:left}
+.rx small{font-size:13pt;color:#5FCDE4}
+.lines{position:absolute;inset:16mm 0 0;background:repeating-linear-gradient(to bottom,transparent 0,transparent 8.6mm,rgba(14,58,102,.09) 8.6mm,rgba(14,58,102,.09) 8.85mm)}
+.sig{display:grid;grid-template-columns:1fr 1fr;gap:6mm;align-items:end;position:relative;margin-bottom:3.5mm}
+.sig .s{font-size:8.4pt;color:#4A6378;border-top:.25mm solid #B9CFDC;padding-top:1.2mm;text-align:center}
+.file{display:flex;align-items:center;gap:2.6mm;direction:rtl}
+.file svg{width:15mm;height:15mm;display:block}
+.file .k{font-size:7.4pt;color:#4A6378;line-height:1.45}
+.file .k b{display:block;font-family:Jost,sans-serif;font-weight:300;font-size:14pt;letter-spacing:.32em;color:#0E3A66;direction:ltr;text-align:right}
+.ft{margin:0 -9mm;padding:3.2mm 9mm 3.6mm;background:#F1F9FC;display:grid;grid-template-columns:1fr auto 1fr;gap:3mm;align-items:center;font-size:7.6pt;color:#36566E;position:relative}
+.ft .br b{display:block;color:#0E3A66;font-weight:600;font-size:8.2pt}
+.ft .br:last-child{text-align:left}
+.ft .ph{text-align:center;direction:ltr;font-family:Jost,sans-serif;font-weight:300;letter-spacing:.12em;font-size:10.5pt;color:#0E3A66}
+.ft .ph span{display:block;font-size:6.2pt;letter-spacing:.3em;color:#4E8FA8}
+@media screen{body{display:flex;justify-content:center;min-height:100vh}.page{box-shadow:0 10px 40px rgba(14,58,102,.16)}}
+@media print{html,body{background:#fff}.page{transform:none!important}}
+</style>
+</head>
+<body>
+<div class="page" id="pg">
+  <div class="corner"></div>
+  <header class="hd">
+    <div class="ar"><div class="n">د. محمد يحيى زكريا</div><div class="t">أخصائي طب وجراحة الفم والأسنان</div></div>
+    <img class="logo" src="../assets/img/logo-vertical.svg" alt="عيادة الماسة لطب الأسنان">
+    <div class="en"><div class="n">Dr. Mohamed<br>Yehia Zakaria</div><div class="t">Oral &amp; Dental Surgery</div></div>
+  </header>
+  <div class="rule"><i></i></div>
+  <div class="pt">
+    <div>الاسم <b id="nm">&nbsp;</b></div>
+    <div>السن <b id="ag">&nbsp;</b></div>
+    <div>التاريخ <b id="dt">&nbsp;</b></div>
+  </div>
+  <div class="dx">التشخيص <b>&nbsp;</b></div>
+  <div class="body"><div class="rx">R<small>x</small></div><div class="lines"></div></div>
+  <div class="sig">
+    <div class="file"><div id="qr"></div><div class="k">كود ملفك<b id="cd">····</b>امسح الكود وادخل ملفك<br>برقم موبايلك والكود ده</div></div>
+    <div class="s">توقيع الطبيب</div>
+  </div>
+  <footer class="ft">
+    <div class="br"><b>أبنوب</b>الموقف، أمام كشري أبو حنفي<br>فوق مطبعة الطاير</div>
+    <div class="ph">01125311348<span>AL-MASA DENTAL</span></div>
+    <div class="br"><b>بني محمد الشهابية</b>شارع المعهد<br>بجوار أسواق الهدى</div>
+  </footer>
+</div>
+<script src="../assets/js/qrcode.js"></script>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search);
+  if(q.get('name'))document.getElementById('nm').textContent=q.get('name');
+  if(q.get('age'))document.getElementById('ag').textContent=q.get('age');
+  if(q.get('date'))document.getElementById('dt').textContent=q.get('date');
+  if(q.get('code'))document.getElementById('cd').textContent=q.get('code');
+  var qr=qrcode(0,'M');qr.addData(location.href.replace(/rx\/.*$/,'')+'#appts');qr.make();
+  document.getElementById('qr').innerHTML=qr.createSvgTag(3,0).replace(/fill="black"/,'fill="#0E3A66"');
+  function fit(){var p=document.getElementById('pg'),w=p.offsetWidth,h=p.offsetHeight,s=Math.min(innerWidth/w,innerHeight/h);p.style.transform='scale('+s+')';}
+  if(!matchMedia('print').matches){fit();addEventListener('resize',fit);}
+  if(q.get('print'))setTimeout(function(){print()},400);
+})();
+</script>
+</body>
+</html>
