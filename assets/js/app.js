@@ -9,6 +9,7 @@
   var set = function (k, v) { try { localStorage.setItem('almasa-' + k, JSON.stringify(v)); } catch (e) {} };
   var ar = function () { return root.lang !== 'en'; };
   var L = function (o, f) { f = f || ''; return o[(f || '') + (ar() ? 'Ar' : 'En')] || o[ar() ? 'ar' : 'en'] || ''; };
+  var nd = function (n) { return ar() ? String(n).replace(/\d/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }) : String(n); };
   var nf = function (n) { return new Intl.NumberFormat(ar() ? 'ar-EG' : 'en-US').format(n); };
   var money = function (n) { return nf(n) + (ar() ? ' ج' : ' EGP'); };
   function tm(hhmm) { var p = hhmm.split(':'), h = +p[0], m = +p[1]; var d = new Date(2000, 0, 1, h, m); return d.toLocaleTimeString(ar() ? 'ar-EG' : 'en-US', { hour: 'numeric', minute: '2-digit' }); }
@@ -21,7 +22,7 @@
   /* ---------- text ---------- */
   var T = {
     ar: {
-      home: 'الرئيسية', services: 'الخدمات', book: 'احجز', appts: 'ملفي', team: 'العيادة', skip: 'تخطي', all: 'الكل', sendReq: 'ابعت طلب الحجز', demoReq: 'نسخة عرض: الطلب بيظهر لشاشة الاستقبال على نفس الجهاز.', myReqs: 'طلباتي',
+      home: 'الرئيسية', services: 'الخدمات', book: 'احجز', appts: 'ملفي', team: 'العيادة', skip: 'تخطي', timeL: 'الساعة', all: 'الكل', sendReq: 'ابعت طلب الحجز', demoReq: 'نسخة عرض: الطلب بيظهر لشاشة الاستقبال على نفس الجهاز.', myReqs: 'طلباتي',
       loginH: 'ادخل ملفك', loginP: 'برقم موبايلك والكود المكتوب في روشتتك', loginP2: 'برقم موبايلك', codeL: 'كود الملف', login: 'ادخل', errLogin: 'الرقم أو الكود مش صح', noFile: 'مفيش ملف بالرقم ده لسه. أول زيارة بتعملك ملف.',
       demoLogin: 'للتجربة', hello: 'أهلاً', logout: 'خروج', nextAppt: 'ميعادك الجاي', myRx: 'روشتاتي', xrays: 'صور الأشعة', tipsH: 'نصايح لسنانك', docNotes: 'ملاحظات الدكتور', assess: 'التقييم والتشخيص',
       noVisits: 'لسه مفيش زيارات في ملفك.', openRx: 'افتح الروشتة', addXray: 'ارفع صورة أشعة', newReqs: 'طلبات جديدة من الموقع', noReqs: 'مفيش طلبات جديدة', reschedule: 'غيّر الميعاد', saveTime: 'احفظ وأكّد',
@@ -82,7 +83,7 @@
       callNow: 'اتصل دلوقتي', waPain: 'ابعت «ألم» على واتساب', back2: 'رجوع للأدوار', addVisit: 'ضيف', walkName: 'اسم المريض', paid: 'اتدفع'
     },
     en: {
-      home: 'Home', services: 'Services', book: 'Book', appts: 'My file', team: 'Clinic', skip: 'Skip', all: 'See all', sendReq: 'Send booking request', demoReq: 'Demo: the request shows on the reception screen on this same device.', myReqs: 'My requests',
+      home: 'Home', services: 'Services', book: 'Book', appts: 'My file', team: 'Clinic', skip: 'Skip', timeL: 'Time', all: 'See all', sendReq: 'Send booking request', demoReq: 'Demo: the request shows on the reception screen on this same device.', myReqs: 'My requests',
       loginH: 'Open your file', loginP: 'With your mobile and the code on your prescription', loginP2: 'With your mobile number', codeL: 'File code', login: 'Open', errLogin: 'Wrong number or code', noFile: 'No file for this number yet. Your first visit creates one.',
       demoLogin: 'Try', hello: 'Hi', logout: 'Log out', nextAppt: 'Your next visit', myRx: 'My prescriptions', xrays: 'X-rays', tipsH: 'Tips for your teeth', docNotes: 'Doctor\'s notes', assess: 'Assessment & diagnosis',
       noVisits: 'No visits in your file yet.', openRx: 'Open prescription', addXray: 'Upload X-ray', newReqs: 'New requests from the site', noReqs: 'No new requests', reschedule: 'Change time', saveTime: 'Save & confirm',
@@ -305,7 +306,7 @@
     }
     if (s === 6) {
       title = t('doneT');
-      body = '<div class="done"><img src="assets/img/icon.svg" alt=""><small class="mute">' + t('ref') + '</small><div class="ref">' + nf(BK.ref) + '</div><p>' + t('doneP') + '</p><p class="note">' + t('demoReq') + '</p></div>';
+      body = '<div class="done"><img src="assets/img/icon.svg" alt=""><small class="mute">' + t('ref') + '</small><div class="ref">' + nd(BK.ref) + '</div><p>' + t('doneP') + '</p><p class="note">' + t('demoReq') + '</p></div>';
       foot = '<button class="btn btn-pri" id="bDone">' + t('ok') + '</button>';
     } else {
       foot = (s > 1 ? '<button class="btn btn-ghost" id="bBack">' + t('back') + '</button>' : '') + '<button class="btn btn-pri" id="bNext"' + (ok ? '' : ' disabled') + '>' + (s === 5 ? ICON.check + t('sendReq') : t('next')) + '</button>';
@@ -373,7 +374,7 @@
       '<div class="rx">℞</div><div class="rb">' + esc(v.rx || '') + '</div>' +
       (v.notes ? '<div class="rn"><b>' + t('docNotes') + '</b>' + esc(v.notes) + '</div>' : '') +
       '<div class="sig">' + t('signL') + '<i></i></div>' +
-      '<div class="rf"><div>' + branches().map(function (b) { return esc(L(b) + ': ' + L(b, 'addr')); }).join('<br>') + '<br>' + esc(C.phone) + '</div>' +
+      '<div class="rf"><div>' + branches().map(function (b) { return esc(L(b) + ': ' + L(b, 'addr')); }).join('<br>') + '<br><span dir="ltr">' + esc(C.phone) + '</span></div>' +
       '<div class="q"><div><div>' + t('rxSite') + '</div><div>' + t('codeL') + '</div><div class="code">' + p.code + '</div></div>' + qrSvg(base + '#appts') + '</div></div></div>';
   }
   function rxSheet(v, p) { openSheet(t('myRx'), rxDoc(v, p), '<button class="btn btn-ghost" id="rxP">' + ICON.print + t('printRx') + '</button>'); $('#rxP').onclick = function () { printRx(v, p); }; }
@@ -386,12 +387,12 @@
   function apptCard(b) {
     var x = svc(b.service), past = b.date < iso(new Date());
     return '<div class="card"><div class="h"><b>' + esc(L(x)) + '</b><span class="badge ' + ST[b.status] + '">' + t('st_' + b.status) + '</span></div>' +
-      '<div class="mute" style="font-size:14.5px">' + dateLabel(b.date, true) + ' · ' + tm(b.time) + ' · ' + esc(L(br(b.branch))) + '</div><small class="mute">' + t('ref') + ' ' + nf(b.ref) + '</small>' +
+      '<div class="mute" style="font-size:14.5px">' + dateLabel(b.date, true) + ' · ' + tm(b.time) + ' · ' + esc(L(br(b.branch))) + '</div><small class="mute">' + t('ref') + ' ' + nd(b.ref) + '</small>' +
       (b.status === 'cancel' || b.status === 'done' || past ? '' : '<div class="acts"><button class="mini" data-ics="' + b.ref + '">' + ICON.appts + t('addCal') + '</button><button class="mini" data-chg="' + b.ref + '">' + ICON.wa + t('change') + '</button><button class="mini" data-cxl="' + b.ref + '">' + t('cancel') + '</button><a class="mini" href="' + br(b.branch).map + '" target="_blank" rel="noopener">' + ICON.pin + t('dirs') + '</a></div>') + '</div>';
   }
   function renderAppts() {
     var sess = get('sess', null), p = sess ? pts()[sess] : null;
-    var mine = bookings().filter(function (b) { return b.src === 'web' && (!p || b.phone === p.phone || b.phone === get('me', {}).phone); }).sort(function (a, b) { return (a.date + a.time) < (b.date + b.time) ? -1 : 1; });
+    var mine = bookings().filter(function (b) { return b.src === 'web' && (p ? b.phone === p.phone : true); }).sort(function (a, b) { return (a.date + a.time) < (b.date + b.time) ? -1 : 1; });
     var h = '<div class="wrap phead"><div class="sec-h"><h2>' + (p ? t('hello') + ' ' + esc(p.name.split(' ')[0]) : t('appts')) + '</h2>' + (p ? '<button class="lnk" id="logout">' + t('logout') + '</button>' : '') + '</div>';
     h += '<div class="qacts"><button id="tHist">' + ICON.file + '<span>' + t('history') + '</span></button><button id="tAfter">' + ICON.care + '<span>' + t('after') + '</span></button><button id="tPain">' + ICON.alert + '<span>' + t('urgent') + '</span></button></div>';
     if (p) {
@@ -442,7 +443,7 @@
     var list = bookings(), b = list.filter(function (z) { return z.ref === ref; })[0]; if (!b) return; var bb = br(b.branch), days = [];
     for (var i = 0; i < 21 && days.length < 10; i++) { var d = new Date(); d.setDate(d.getDate() + i); if (bb.days.indexOf(d.getDay()) > -1) days.push(iso(d)); }
     openSheet(t('reschedule') + ' · ' + esc(b.name), '<div class="field"><label for="mvD">' + t('when') + '</label><select id="mvD">' + days.map(function (d) { return '<option value="' + d + '"' + (d === b.date ? ' selected' : '') + '>' + dateLabel(d, true) + '</option>'; }).join('') + '</select></div>' +
-      '<div class="field" style="margin-top:10px"><label for="mvT">' + t('chooseTime') + '</label><select id="mvT">' + slots(bb).map(function (x) { return '<option value="' + x + '"' + (x === b.time ? ' selected' : '') + '>' + tm(x) + '</option>'; }).join('') + '</select></div>',
+      '<div class="field" style="margin-top:10px"><label for="mvT">' + t('timeL') + '</label><select id="mvT">' + slots(bb).map(function (x) { return '<option value="' + x + '"' + (x === b.time ? ' selected' : '') + '>' + tm(x) + '</option>'; }).join('') + '</select></div>',
       '<button class="btn btn-pri" id="mvGo">' + ICON.check + t('saveTime') + '</button>');
     $('#mvGo').onclick = function () { var l = bookings(); l.forEach(function (z) { if (z.ref === ref) { z.date = $('#mvD').value; z.time = $('#mvT').value; z.status = 'conf'; } }); saveBookings(l); closeSheet(); renderTeam(); toast(ar() ? 'الميعاد اتغير واتأكد' : 'Time changed and confirmed'); };
   }
@@ -487,10 +488,10 @@
       var list = deskList().filter(function (x) { return DESK_BR === 'all' || x.branch === DESK_BR; }), act = list.filter(function (x) { return x.status !== 'cancel'; });
       var h = head(t('rDesk')) + '<div class="seg">' + [['all', t('allBranches')]].concat(branches().map(function (b) { return [b.id, L(b)]; })).map(function (b) { return '<button data-dbr="' + b[0] + '" class="' + (DESK_BR === b[0] ? 'on' : '') + '">' + esc(b[1]) + '</button>'; }).join('') + '</div></div>';
       var reqs = bookings().filter(function (b) { return b.status === 'new'; }).sort(function (a, b) { return (a.date + a.time) < (b.date + b.time) ? -1 : 1; });
-      h += '<div class="wrap"><div class="panel reqs"><h3>' + t('newReqs') + ' <span class="badge new">' + nf(reqs.length) + '</span></h3>' + (reqs.length ? reqs.map(function (b) {
+      h += '<div class="panel reqs"><h3>' + t('newReqs') + ' <span class="badge new">' + nf(reqs.length) + '</span></h3>' + (reqs.length ? reqs.map(function (b) {
         return '<div class="req"><div class="who"><b>' + esc(b.name) + '</b><small>' + esc(L(svc(b.service))) + ' · ' + esc(L(br(b.branch))) + '</small><small>' + dateLabel(b.date, true) + ' · ' + tm(b.time) + ' · <span dir="ltr">' + esc(b.phone) + '</span></small></div>' +
           '<div class="acts"><button class="mini pri" data-rq-ok="' + b.ref + '">' + ICON.check + t('confirmB') + '</button><button class="mini" data-rq-mv="' + b.ref + '">' + ICON.clock + t('reschedule') + '</button><a class="mini" href="tel:' + esc(b.phone) + '">' + ICON.phone + '</a><a class="mini" target="_blank" rel="noopener" href="' + waLink('2' + b.phone, (ar() ? 'أهلاً ' : 'Hi ') + b.name + (ar() ? '، معاك عيادة الماسة بخصوص طلب الحجز رقم ' : ', Al-Masa Dental about booking no. ') + b.ref) + '">' + ICON.wa + '</a><button class="mini" data-rq-x="' + b.ref + '" aria-label="' + t('cancel') + '">' + ICON.x + '</button></div></div>';
-      }).join('') : '<p class="mute">' + t('noReqs') + '</p>') + '</div></div>';
+      }).join('') : '<p class="mute">' + t('noReqs') + '</p>') + '</div>';
       h += '<div class="kpis">' + [[t('bookedToday'), act.length], [t('arrived'), act.filter(function (x) { return /wait|in|done/.test(x.status); }).length], [t('waiting'), act.filter(function (x) { return x.status === 'wait'; }).length], [t('newPts'), act.filter(function (x) { return x.first; }).length]].map(function (k) { return '<div class="kpi"><small>' + k[0] + '</small><b>' + nf(k[1]) + '</b></div>'; }).join('') + '</div>';
       h += '<div class="cols"><div class="panel"><h3>' + t('schedule') + '<button class="mini" id="walk">' + ICON.plus + t('walkin') + '</button></h3>' + list.map(function (x) {
         var acts = '';

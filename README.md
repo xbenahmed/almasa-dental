@@ -11,3 +11,11 @@ Static site, no build step: open `index.html`. Works on GitHub Pages and install
 - Light and dark mode, Arabic and English, floating liquid-glass bottom bar, logo intro once per session.
 
 Release rule: change the cache name in `sw.js` and the `?v=` numbers in `index.html` on every release.
+
+## Patient file and prescription (demo)
+- Booking requests go to the reception screen (Team → Reception → New requests), not WhatsApp. Reception confirms, changes the time or cancels, and can call or WhatsApp the patient.
+- Patient file ("ملفي"): mobile number + 4-digit file code printed on the prescription (with a QR to the site). Set `loginNeedsCode: false` in `assets/js/data.js` to allow mobile only.
+- Doctor: assessment, plan, prescription, notes and X-ray images; "Finish visit" saves them to the patient file. Prescription prints on A5.
+- Admin: reception report, all appointments, expenses and income.
+- Demo only: everything is saved in the browser of the same device. A real version needs a server and a database.
+- QR code: assets/js/qrcode.js (qrcode-generator by Kazuhiko Arase, MIT).

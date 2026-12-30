@@ -483,3 +483,4 @@ section.hero.wrap h1 em{background:linear-gradient(90deg,var(--sky),var(--aqua) 
 .ledf #lgA{grid-column:1}.ledf #lgAdd{grid-column:2}
 .amt{white-space:nowrap;font-weight:600;display:flex;align-items:center;gap:6px}.amt.in{color:var(--mint)}.amt.out{color:var(--coral)}
 .done p{margin:8px 0 0}
+body{overflow-x:clip}
