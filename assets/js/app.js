@@ -574,7 +574,7 @@
     if (e.target.closest('[data-go-team]')) { closeSheet(); ROLE = 'pick'; go('team'); }
   });
 
-  function renderAll() { renderHome(); renderServices(); if (cur === 'appts') renderAppts(); if (cur === 'team') renderTeam(); paintNav(); $('#skip').textContent = t('skip'); reveal(); }
+  function renderAll() { renderHome(); renderServices(); if (cur === 'appts') renderAppts(); if (cur === 'team') renderTeam(); paintNav(); $('#skip').textContent = t('skip'); $$('.rv').forEach(function (el) { el.classList.add('in'); }); }
 
   /* ---------- intro ---------- */
   function intro(done) {
