@@ -204,14 +204,17 @@
   var toastT;
   function toast(m) { var el = $('#toast'); el.textContent = m; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(function () { el.classList.remove('show'); }, 2600); }
   var lastFocus;
+  var shH = null;
   function openSheet(title, body, foot) {
-    lastFocus = document.activeElement;
+    shH = null; $('#shT').dataset.k = ''; if (!$('#sheet').classList.contains('show')) { lastFocus = document.activeElement; if (!(history.state && history.state.sheet)) history.pushState({ sheet: 1 }, ''); }
     $('#shT').textContent = title; $('#shB').innerHTML = body; var f = $('#shF'); f.innerHTML = foot || ''; f.hidden = !foot;
     $('#shB').scrollTop = 0; var s = $('#sheet'); s.inert = false; s.classList.add('show'); $('#scrim').classList.add('show'); document.body.style.overflow = 'hidden';
     setTimeout(function () { $('#shX').focus({ preventScroll: true }); }, 50);
   }
-  function closeSheet() { var s = $('#sheet'); s.classList.remove('show'); s.inert = true; $('#scrim').classList.remove('show'); document.body.style.overflow = ''; if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); }
-  $('#scrim').addEventListener('click', closeSheet); $('#shX').addEventListener('click', closeSheet);
+  function closeSheet() { shH = null; $('#shT').dataset.k = ''; var s = $('#sheet'); s.classList.remove('show'); s.inert = true; $('#scrim').classList.remove('show'); document.body.style.overflow = ''; if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); }
+  $('#scrim').addEventListener('click', function () { closeSheet(); }); $('#shX').addEventListener('click', function () { closeSheet(); });
+  $('#shB').addEventListener('click', function (e) { if (shH) shH(e); });
+  addEventListener('popstate', function () { if ($('#sheet').classList.contains('show')) closeSheet(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('#sheet').classList.contains('show')) closeSheet(); });
 
   /* ---------- gem svg ---------- */
@@ -249,7 +252,7 @@
     $('#v-home').innerHTML = h;
     var q = function () { var b = br($('#qB').value), n = nextFree(b); $('#qN').textContent = n ? dateLabel(n.date) + ' · ' + tm(n.times[0]) : '—'; };
     $('#qB').addEventListener('change', q); q();
-    $('#qGo').addEventListener('click', function () { startBooking({ branch: $('#qB').value, service: $('#qS').value, step: 2 }); });
+    $('#qGo').addEventListener('click', function () { startBooking({ branch: $('#qB').value, service: $('#qS').value, step: 3 }); });
   }
   function svcCard(s) {
     return '<button class="card svc rv" data-book-svc="' + s.id + '"><span class="ic">' + (ICON.svc[s.ic] || '') + '</span><h3>' + esc(L(s)) + '</h3><p>' + esc(L(s, 'd')) + '</p>' +
@@ -315,8 +318,9 @@
     } else {
       foot = (s > 1 ? '<button class="btn btn-ghost" id="bBack">' + t('back') + '</button>' : '') + '<button class="btn btn-pri" id="bNext"' + (ok ? '' : ' disabled') + '>' + (s === 5 ? ICON.wa + t('confirm') : t('next')) + '</button>';
     }
+    var chg = BK._s !== s; BK._s = s;
     var head = s <= 5 ? t('step') + ' ' + nf(s) + ' ' + t('of') + ' ' + nf(5) + ' · ' + title : title;
-    if ($('#sheet').classList.contains('show') && $('#shT').dataset.k === 'book') { $('#shT').textContent = head; $('#shB').innerHTML = body; $('#shF').innerHTML = foot; $('#shF').hidden = false; $('#shB').scrollTop = 0; }
+    if ($('#sheet').classList.contains('show') && $('#shT').dataset.k === 'book') { $('#shT').textContent = head; $('#shB').innerHTML = body; $('#shF').innerHTML = foot; $('#shF').hidden = false; if (chg) $('#shB').scrollTop = 0; }
     else { openSheet(head, body, foot); $('#shT').dataset.k = 'book'; }
   }
   function readDetails() { BK.name = $('#bN').value.trim(); var ph = $('#bP').value.replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }).replace(/\D/g, ''); if (/^20\d{10}$/.test(ph)) ph = '0' + ph.slice(2); if (/^1\d{9}$/.test(ph)) ph = '0' + ph; BK.phone = ph; BK.first = $('#bF').checked; BK.note = $('#bT').value.trim(); }
@@ -340,14 +344,13 @@
   }
   $('#sheet').addEventListener('click', function (e) {
     if ($('#shT').dataset.k !== 'book' || !BK) return;
-    var o = e.target.closest('[data-k]');
+    var o = e.target.closest('#shB [data-k]');
     if (o) { BK[o.dataset.k] = o.dataset.v; if (o.dataset.k === 'date') BK.time = null; if (o.dataset.k === 'branch') { BK.date = null; BK.time = null; }
-      if (o.dataset.k === 'branch' || o.dataset.k === 'service') { BK.step++; } drawBooking(); return; }
+      if (o.dataset.k === 'branch') { BK.step = BK.service ? 3 : 2; } if (o.dataset.k === 'service') { BK.step = 3; } drawBooking(); return; }
     if (e.target.closest('#bBack')) { if (BK.step === 4) readDetails(); BK.step--; drawBooking(); }
     else if (e.target.closest('#bNext')) { if (BK.step === 4 && !validDetails()) return; if (BK.step === 5) { submitBooking(); return; } BK.step++; drawBooking(); }
     else if (e.target.closest('#bDone')) { closeSheet(); go('appts'); }
   });
-  var _close = closeSheet; closeSheet = function () { $('#shT').dataset.k = ''; _close(); };
 
   /* ---------- MY VISITS (patient) ---------- */
   var ST = { new: 'new', conf: 'ok', wait: 'wait', in: 'in', done: '', cancel: 'bad' };
@@ -498,14 +501,14 @@
       '<div class="acts"><button class="mini" id="rxPrint">' + ICON.print + t('printRx') + '</button><button class="mini" id="acSend">' + ICON.care + t('sendAfter') + '</button></div></div>';
     openSheet(t('file'), body, '<button class="btn btn-ghost" id="fSave">' + t('save') + '</button>' + (x.status === 'in' ? '<button class="btn btn-pri" id="fDone">' + ICON.check + t('finish') + '</button>' : ''));
     var save = function () { ch.notes = $('#fNotes').value; ch.rx = $('#fRx').value; set(key, ch); };
-    $('#shB').addEventListener('click', function (e) {
+    shH = function (e) {
       var tb = e.target.closest('[data-tool]'); if (tb) { tool = tb.dataset.tool; $$('#tools button').forEach(function (b) { b.classList.toggle('on', b === tb); }); return; }
       var th = e.target.closest('[data-tooth]'); if (th) { var n = th.dataset.tooth; ch.teeth[n] = ch.teeth[n] === tool ? 'ok' : tool; th.dataset.s = ch.teeth[n]; selTooth = n; $$('.tooth.sel').forEach(function (z) { z.classList.remove('sel'); }); th.classList.add('sel'); return; }
       var rm = e.target.closest('[data-rm]'); if (rm) { ch.plan.splice(+rm.dataset.rm, 1); $('#planL').innerHTML = planHtml(); return; }
       if (e.target.closest('#planAdd')) { ch.plan.push({ s: $('#planS').value, tooth: selTooth ? +selTooth : null }); $('#planL').innerHTML = planHtml(); return; }
       if (e.target.closest('#rxPrint')) { save(); printRx(x, ch.rx); return; }
-      if (e.target.closest('#acSend')) { save(); closeSheet(); aftercare(svc(x.service).id === 'surgery' ? 'surgery' : x.service === 'filling' ? 'filling' : x.service === 'rootcanal' ? 'rootcanal' : x.service === 'whitening' ? 'whitening' : null); }
-    });
+      if (e.target.closest('#acSend')) { save(); aftercare(svc(x.service).id === 'surgery' ? 'surgery' : x.service === 'filling' ? 'filling' : x.service === 'rootcanal' ? 'rootcanal' : x.service === 'whitening' ? 'whitening' : null); }
+    };
     $('#fSave').onclick = function () { save(); toast(t('saved').split('،')[0].split(';')[0]); };
     if ($('#fDone')) $('#fDone').onclick = function () { save(); setStatus(x.id, 'done'); closeSheet(); renderTeam(); };
   }
@@ -590,8 +593,8 @@
   }
   $('#setBtn').addEventListener('click', settings);
   $('#sheet').addEventListener('click', function (e) {
-    var l = e.target.closest('[data-lang]'); if (l) { closeSheet(); setLang(l.dataset.lang); return; }
-    var m = e.target.closest('[data-mode]'); if (m) { closeSheet(); setMode(m.dataset.mode); return; }
+    var l = e.target.closest('#shB button[data-lang]'); if (l) { closeSheet(); setLang(l.dataset.lang); return; }
+    var m = e.target.closest('#shB button[data-mode]'); if (m) { closeSheet(); setMode(m.dataset.mode); return; }
     if (e.target.closest('[data-go-team]')) { closeSheet(); ROLE = 'pick'; go('team'); }
   });
 
