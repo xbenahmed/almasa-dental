@@ -430,3 +430,8 @@ section.hero.wrap h1 em{background:linear-gradient(90deg,var(--sky),var(--aqua) 
 .branches .branch:nth-child(1){background:linear-gradient(160deg,var(--aqua-soft),var(--card) 70%)}
 .branches .branch:nth-child(2){background:linear-gradient(160deg,var(--lav-soft),var(--card) 70%)}
 .feature small{color:var(--lav)}
+/* reveal on insert, no script needed */
+.rv,.rv.in{opacity:1;transform:none;transition:none;animation:rvIn .55s cubic-bezier(.2,.8,.2,1) both}
+.grid .rv:nth-child(2){animation-delay:.05s}.grid .rv:nth-child(3){animation-delay:.1s}.grid .rv:nth-child(4){animation-delay:.15s}
+@keyframes rvIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.rv,.rv.in{animation:none}}
