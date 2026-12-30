@@ -21,14 +21,14 @@
   /* ---------- text ---------- */
   var T = {
     ar: {
-      home: 'الرئيسية', services: 'الخدمات', book: 'احجز', appts: 'مواعيدي', team: 'العيادة', skip: 'تخطي',
-      heroEy: 'أبنوب · بني محمد الشهابية', heroH: 'سنانك <em>جوهرة</em>، ونتعامل معاها كده.',
-      heroP: 'د. محمد يحيى زكريا، أخصائي طب وجراحة الفم والأسنان. كشف هادي وخطة مكتوبة بالسعر قبل ما تبدأ، وحجزك يخلص على واتساب في أقل من دقيقة.',
-      bookNow: 'احجز ميعادك', call: 'اتصل بالعيادة', pain: 'عندي ألم دلوقتي', fromP: 'كشف', sterile: 'تعقيم كامل لكل مريض', twoBranches: 'فرعين',
-      openToday: 'فاتحين النهارده', closedToday: 'مقفول النهارده', nextSlots: 'أقرب مواعيد', planFirst: 'خطة علاج مكتوبة', planFirstS: 'بالسعر قبل أي خطوة',
+      home: 'الرئيسية', services: 'الخدمات', book: 'احجز', appts: 'مواعيدي', team: 'العيادة', skip: 'تخطي', all: 'الكل',
+      heroEy: 'أبنوب · بني محمد الشهابية', heroH: 'ابتسامتك <em>جوهرة</em>',
+      heroP: 'د. محمد يحيى زكريا · جراحة الفم والأسنان',
+      bookNow: 'احجز ميعادك', call: 'اتصل', pain: 'عندي ألم دلوقتي', fromP: 'كشف', sterile: 'تعقيم كامل لكل مريض', twoBranches: 'فرعين',
+      openToday: 'فاتحين النهارده', closedToday: 'مقفول النهارده', nextSlots: 'أقرب ميعاد', planFirst: 'خطة علاج مكتوبة', planFirstS: 'بالسعر قبل أي خطوة',
       quickT: 'حجز سريع', branch: 'الفرع', service: 'الخدمة', go: 'شوف المواعيد',
       svcEy: 'الخدمات', svcH: 'كل اللي سنانك محتاجاه في مكان واحد', svcP: 'كل خدمة مكتوب جنبها سعرها المبدئي. السعر النهائي بيتحدد بعد الكشف ومكتوب في خطتك.',
-      from: 'يبدأ من', fixed: 'السعر', samplePrices: 'الأسعار تجريبية للعرض، والعيادة هتأكدها.',
+      from: 'يبدأ من', fixed: 'السعر', samplePrices: 'الأسعار تجريبية.',
       firstEy: 'أول زيارة', firstH: 'هتدخل وانت عارف كل حاجة',
       f1: 'احجز من الموقع', f1p: 'تختار الفرع والخدمة والميعاد، والحجز يوصل العيادة على واتساب.',
       f2: 'املا تاريخك المرضي', f2p: 'من «مواعيدي» قبل ما تيجي، عشان الكشف ياخد وقته في سنانك مش في الورق.',
@@ -41,25 +41,25 @@
       priceEy: 'الأسعار', priceH: 'السعر قبل ما تحجز', svcCol: 'الخدمة', priceCol: 'يبدأ من',
       docEy: 'الدكتور', photoSlot: 'مكان صورة الدكتور الحقيقية من جلسة التصوير',
       d1: 'أخصائي طب وجراحة الفم والأسنان', d2: 'بيشرح كل خطوة قبل ما يعملها', d3: 'خطة علاج مكتوبة بالسعر', d4: 'فرعين: أبنوب وبني محمد الشهابية',
-      brEy: 'الفروع', brH: 'أقرب فرع ليك', dirs: 'الاتجاهات', bookHere: 'احجز هنا',
+      brEy: 'الفروع', brH: 'الفروع', dirs: 'الاتجاهات', bookHere: 'احجز هنا',
       faqEy: 'أسئلة بتتسأل كتير', faqH: 'قبل ما تيجي',
       q1: 'هل لازم أحجز قبلها؟', a1: 'الحجز بيوفر عليك الانتظار. لو عندك ألم شديد، ابعت على واتساب «ألم» وهنشوف أقرب ميعاد.',
       q2: 'الكشف بكام؟', a2: 'سعر الكشف مكتوب في جدول الأسعار، وبعد الكشف بتاخد خطة مكتوبة فيها سعر كل جلسة.',
       q3: 'هل بتكشفوا على الأطفال؟', a3: 'أيوه، فيه زيارة مخصوصة للأطفال بهدوء ومن غير خوف.',
       q4: 'أقدر أغيّر ميعادي؟', a4: 'من «مواعيدي» دوس تغيير الميعاد، وهتتبعت رسالة للعيادة على واتساب.',
-      demo: 'نسخة عرض: الأسعار والمواعيد تجريبية، والواتساب بيروح لرقم المطوّر لحد ما العيادة تأكد رقمها.',
+      demo: 'نسخة عرض · الأسعار والمواعيد تجريبية',
       apptsH: 'مواعيدي', apptsP: 'حجوزاتك من الموبايل ده، وكل اللي تحتاجه قبل وبعد الزيارة.',
-      noAppts: 'لسه مفيش حجوزات.', history: 'استمارة التاريخ المرضي', historyS: 'املاها مرة واحدة قبل أول زيارة', after: 'تعليمات بعد العلاج', afterS: 'خلع، حشو، عصب، تبييض',
-      urgent: 'ألم مفاجئ؟', urgentS: 'كلّم العيادة أو ابعت «ألم» على واتساب',
+      noAppts: 'مفيش حجوزات لسه.', history: 'التاريخ المرضي', historyS: 'املاها مرة واحدة قبل أول زيارة', after: 'بعد العلاج', afterS: 'خلع، حشو، عصب، تبييض',
+      urgent: 'عندي ألم', urgentS: 'كلّمنا أو ابعت «ألم» على واتساب',
       st_new: 'مستني تأكيد العيادة', st_conf: 'متأكد', st_wait: 'في الانتظار', st_in: 'مع الدكتور', st_done: 'خلصت', st_cancel: 'اتلغى',
       addCal: 'أضف للتقويم', change: 'تغيير الميعاد', cancel: 'إلغاء', ref: 'رقم الحجز',
-      step: 'خطوة', of: 'من', chooseBranch: 'اختار الفرع', chooseService: 'اختار الخدمة', chooseTime: 'اختار اليوم والساعة', yourData: 'بياناتك', review: 'راجع حجزك',
-      notSure: 'مش متأكد؟ اختار «كشف واستشارة»', next: 'التالي', back: 'رجوع', name: 'الاسم', phone: 'موبايل عليه واتساب', firstVisit: 'دي أول زيارة ليا', noteL: 'ملاحظة (اختياري)',
-      noteP: 'مثلاً: ألم في ضرس تحت شمال', errName: 'اكتب اسمك', errPhone: 'اكتب رقم موبايل مصري صح (١١ رقم)', confirm: 'أكّد وابعت على واتساب',
-      when: 'الميعاد', checkupFee: 'سعر الكشف', doneT: 'الحجز اتسجل', doneP: 'هتتفتح واتساب برسالة جاهزة. ابعتها، والعيادة هترد تأكد الميعاد.', ok: 'تمام', openWa: 'افتح واتساب تاني',
+      step: 'خطوة', of: 'من', chooseBranch: 'اختار الفرع', chooseService: 'اختار الخدمة', chooseTime: 'اليوم والساعة', yourData: 'بياناتك', review: 'المراجعة',
+      notSure: 'مش متأكد؟ اختار «كشف واستشارة»', next: 'التالي', back: 'رجوع', name: 'الاسم', phone: 'موبايل (واتساب)', firstVisit: 'أول زيارة', noteL: 'ملاحظة (اختياري)',
+      noteP: 'مثلاً: ألم في ضرس', errName: 'اكتب اسمك', errPhone: 'رقم موبايل مصري ١١ رقم', confirm: 'ابعت على واتساب',
+      when: 'الميعاد', checkupFee: 'سعر الكشف', doneT: 'الحجز اتسجل', doneP: 'ابعت الرسالة اللي اتفتحت على واتساب، والعيادة هتأكدلك.', ok: 'تمام', openWa: 'افتح واتساب تاني',
       noSlots: 'مفيش مواعيد فاضية اليوم ده', closed: 'مقفول',
       settings: 'الإعدادات', lang: 'اللغة', look: 'الشكل', light: 'فاتح', dark: 'غامق', installL: 'التطبيق', installB: 'ثبّت الماسة على موبايلك',
-      teamH: 'بوابة فريق العيادة', teamP: 'شاشات المريض والاستقبال والدكتور والإدارة في نظام واحد. دي نسخة عرض ببيانات تجريبية على الجهاز ده بس.',
+      teamH: 'بوابة فريق العيادة', teamP: 'نسخة عرض ببيانات تجريبية.',
       rPatient: 'المريض', rPatientP: 'الحجز ومواعيده وتاريخه المرضي وتعليماته', rDesk: 'الاستقبال', rDeskP: 'حجوزات النهارده، التأكيد والتذكير، وصول المرضى والطابور',
       rDoc: 'الدكتور', rDocP: 'طابور الكشف، ملف المريض، خريطة الأسنان، الخطة والروشتة', rAdmin: 'الإدارة', rAdminP: 'الأسعار والمواعيد والفريق والتقارير',
       sampleData: 'بيانات تجريبية للعرض', today: 'النهارده', bookedToday: 'حجوزات النهارده', arrived: 'وصلوا', waiting: 'مستنيين', newPts: 'مرضى جداد',
@@ -67,7 +67,7 @@
       emptyQ: 'مفيش حد مستني دلوقتي', fromSite: 'من الموقع', msgPrev: 'رسالة للمريض', sendWa: 'ابعت على واتساب', sampleNum: 'رقم تجريبي: في النسخة الحقيقية الرسالة بتروح للمريض مباشرة.',
       copy: 'انسخ الرسالة', copied: 'اتنسخت', docQueue: 'الكشف دلوقتي', nextPt: 'دخّل اللي عليه الدور', openFile: 'افتح الملف', file: 'ملف المريض',
       alerts: 'تنبيهات طبية', chart: 'خريطة الأسنان', plan: 'خطة العلاج', notes: 'ملاحظات الزيارة', rx: 'الروشتة', rxP: 'الدكتور بيكتب الدوا والجرعة بنفسه', printRx: 'اطبع الروشتة',
-      addItem: 'ضيف للخطة', total: 'الإجمالي', finish: 'خلّص الزيارة', sendAfter: 'ابعت تعليمات بعد العلاج', age: 'السن', visits: 'زيارات',
+      addItem: 'ضيف للخطة', total: 'الإجمالي', finish: 'خلّص الزيارة', sendAfter: 'ابعت تعليمات بعد العلاج', age: 'العمر', visits: 'زيارات',
       s_ok: 'سليمة', s_caries: 'تسوس', s_filled: 'حشو', s_rct: 'عصب', s_crown: 'تركيبة', s_missing: 'مخلوعة', s_implant: 'زرعة',
       month: 'الشهر ده', visitsM: 'زيارات', revenue: 'إيراد تقديري', show: 'نسبة الحضور', last14: 'الزيارات آخر ١٤ يوم', pricesT: 'الخدمات والأسعار', hoursT: 'مواعيد الفروع',
       staffT: 'الفريق', save: 'احفظ', saved: 'اتحفظ، والموقع اتحدث بالأسعار الجديدة', exportCsv: 'نزّل الحجوزات Excel', reset: 'رجّع البيانات التجريبية', topSvc: 'أكتر الخدمات طلبًا',
@@ -77,14 +77,14 @@
       callNow: 'اتصل دلوقتي', waPain: 'ابعت «ألم» على واتساب', back2: 'رجوع للأدوار', addVisit: 'ضيف', walkName: 'اسم المريض', paid: 'اتدفع'
     },
     en: {
-      home: 'Home', services: 'Services', book: 'Book', appts: 'My visits', team: 'Clinic', skip: 'Skip',
-      heroEy: 'Abnoub · Bani Mohamed El-Shehabia', heroH: 'Your teeth are <em>jewels</em>. We treat them that way.',
-      heroP: 'Dr. Mohamed Yehia Zakaria, oral & dental surgery specialist. A calm check-up and a written plan with prices before you start. Booking takes under a minute on WhatsApp.',
-      bookNow: 'Book a visit', call: 'Call the clinic', pain: 'I am in pain now', fromP: 'Check-up', sterile: 'Full sterilisation per patient', twoBranches: 'Two branches',
-      openToday: 'Open today', closedToday: 'Closed today', nextSlots: 'Next free times', planFirst: 'Written treatment plan', planFirstS: 'with prices before any step',
+      home: 'Home', services: 'Services', book: 'Book', appts: 'My visits', team: 'Clinic', skip: 'Skip', all: 'See all',
+      heroEy: 'Abnoub · Bani Mohamed El-Shehabia', heroH: 'Your smile is a <em>jewel</em>',
+      heroP: 'Dr. Mohamed Yehia Zakaria · Oral & dental surgery',
+      bookNow: 'Book a visit', call: 'Call', pain: 'I am in pain now', fromP: 'Check-up', sterile: 'Full sterilisation per patient', twoBranches: 'Two branches',
+      openToday: 'Open today', closedToday: 'Closed today', nextSlots: 'Next free', planFirst: 'Written treatment plan', planFirstS: 'with prices before any step',
       quickT: 'Quick booking', branch: 'Branch', service: 'Service', go: 'See times',
       svcEy: 'Services', svcH: 'Everything your teeth need, in one place', svcP: 'Every service shows its starting price. The final price is set after the check-up and written in your plan.',
-      from: 'From', fixed: 'Price', samplePrices: 'Sample prices for the demo; the clinic will confirm them.',
+      from: 'From', fixed: 'Price', samplePrices: 'Sample prices.',
       firstEy: 'First visit', firstH: 'Walk in knowing everything',
       f1: 'Book online', f1p: 'Pick a branch, service and time; the booking reaches the clinic on WhatsApp.',
       f2: 'Fill your medical history', f2p: 'From “My visits” before you come, so the visit is about your teeth, not paperwork.',
@@ -97,25 +97,25 @@
       priceEy: 'Prices', priceH: 'Know the price before you book', svcCol: 'Service', priceCol: 'From',
       docEy: 'The doctor', photoSlot: 'Space for the doctor\'s real photo from the shoot',
       d1: 'Oral & dental surgery specialist', d2: 'Explains every step before doing it', d3: 'Written treatment plan with prices', d4: 'Two branches: Abnoub and El-Shehabia',
-      brEy: 'Branches', brH: 'Your nearest branch', dirs: 'Directions', bookHere: 'Book here',
+      brEy: 'Branches', brH: 'Branches', dirs: 'Directions', bookHere: 'Book here',
       faqEy: 'FAQ', faqH: 'Before you come',
       q1: 'Do I need to book?', a1: 'Booking saves you the wait. In severe pain, send “pain” on WhatsApp and we will find the nearest slot.',
       q2: 'How much is a check-up?', a2: 'The check-up price is in the price table, and after it you get a written plan with every session priced.',
       q3: 'Do you treat children?', a3: 'Yes, there is a calm visit designed for children.',
       q4: 'Can I change my appointment?', a4: 'In “My visits” tap Change, and a WhatsApp message goes to the clinic.',
-      demo: 'Demo version: prices and hours are samples, and WhatsApp goes to the developer\'s number until the clinic confirms its own.',
+      demo: 'Demo · sample prices and hours',
       apptsH: 'My visits', apptsP: 'Your bookings on this phone, and everything you need before and after a visit.',
-      noAppts: 'No bookings yet.', history: 'Medical history form', historyS: 'Fill it once before your first visit', after: 'Aftercare instructions', afterS: 'Extraction, filling, root canal, whitening',
-      urgent: 'Sudden pain?', urgentS: 'Call the clinic or send “pain” on WhatsApp',
+      noAppts: 'No bookings yet.', history: 'Medical history', historyS: 'Fill it once before your first visit', after: 'Aftercare', afterS: 'Extraction, filling, root canal, whitening',
+      urgent: 'In pain', urgentS: 'Call us or send “pain” on WhatsApp',
       st_new: 'Waiting for the clinic', st_conf: 'Confirmed', st_wait: 'In the waiting room', st_in: 'With the doctor', st_done: 'Done', st_cancel: 'Cancelled',
       addCal: 'Add to calendar', change: 'Change time', cancel: 'Cancel', ref: 'Booking no.',
-      step: 'Step', of: 'of', chooseBranch: 'Choose a branch', chooseService: 'Choose a service', chooseTime: 'Pick a day and time', yourData: 'Your details', review: 'Review your booking',
-      notSure: 'Not sure? Choose “Check-up & consultation”', next: 'Next', back: 'Back', name: 'Name', phone: 'Mobile with WhatsApp', firstVisit: 'This is my first visit', noteL: 'Note (optional)',
-      noteP: 'e.g. pain in a lower left molar', errName: 'Enter your name', errPhone: 'Enter a valid Egyptian mobile (11 digits)', confirm: 'Confirm and send on WhatsApp',
-      when: 'Time', checkupFee: 'Check-up fee', doneT: 'Booking saved', doneP: 'WhatsApp opens with a ready message. Send it and the clinic will confirm.', ok: 'Done', openWa: 'Open WhatsApp again',
+      step: 'Step', of: 'of', chooseBranch: 'Choose a branch', chooseService: 'Choose a service', chooseTime: 'Day and time', yourData: 'Your details', review: 'Review',
+      notSure: 'Not sure? Choose “Check-up & consultation”', next: 'Next', back: 'Back', name: 'Name', phone: 'Mobile (WhatsApp)', firstVisit: 'First visit', noteL: 'Note (optional)',
+      noteP: 'e.g. molar pain', errName: 'Enter your name', errPhone: 'Valid Egyptian mobile, 11 digits', confirm: 'Send on WhatsApp',
+      when: 'Time', checkupFee: 'Check-up fee', doneT: 'Booking saved', doneP: 'Send the WhatsApp message that opened and the clinic will confirm.', ok: 'Done', openWa: 'Open WhatsApp again',
       noSlots: 'No free times that day', closed: 'Closed',
       settings: 'Settings', lang: 'Language', look: 'Look', light: 'Light', dark: 'Dark', installL: 'App', installB: 'Install Al-Masa on your phone',
-      teamH: 'Clinic team portal', teamP: 'Patient, reception, doctor and admin screens in one system. A demo with sample data on this device only.',
+      teamH: 'Clinic team portal', teamP: 'Demo with sample data.',
       rPatient: 'Patient', rPatientP: 'Booking, visits, medical history and aftercare', rDesk: 'Reception', rDeskP: 'Today\'s bookings, confirmations, reminders, arrivals and queue',
       rDoc: 'Doctor', rDocP: 'Exam queue, patient file, tooth chart, plan and prescription', rAdmin: 'Admin', rAdminP: 'Prices, hours, team and reports',
       sampleData: 'Sample data for the demo', today: 'Today', bookedToday: 'Booked today', arrived: 'Arrived', waiting: 'Waiting', newPts: 'New patients',
@@ -191,7 +191,8 @@
     var all = slots(br(bid)), out = {};
     all.forEach(function (s) { if (hash(bid + date + s) % 100 < 38) out[s] = 1; });
     bookings().forEach(function (k) { if (k.branch === bid && k.date === date && k.status !== 'cancel') out[k.time] = 1; });
-    var now = new Date(); if (date === iso(now)) all.forEach(function (s) { var p = s.split(':'); if (+p[0] * 60 + +p[1] <= now.getHours() * 60 + now.getMinutes() + 30) out[s] = 1; });
+    var now = new Date(); if (date === iso(now) && bid === (branches().filter(openToday)[0] || branches()[0]).id) all.slice(0, NAMES.length).forEach(function (s) { out[s] = 1; });
+    if (date === iso(now)) all.forEach(function (s) { var p = s.split(':'); if (+p[0] * 60 + +p[1] <= now.getHours() * 60 + now.getMinutes() + 30) out[s] = 1; });
     return out;
   }
   function openToday(b) { return b.days.indexOf(new Date().getDay()) > -1; }
@@ -222,61 +223,37 @@
   function gem(cls) { return '<svg class="' + (cls || '') + '" viewBox="0 0 1200 1250" aria-hidden="true">' + window.GEM.map(function (d, i) { return '<path fill="' + FILL[i] + '" d="' + d + '"/>'; }).join('') + '</svg>'; }
 
   /* ---------- HOME ---------- */
+  function photo(id, w) { return C.imgBase + id + '?auto=format&fit=crop&w=' + (w || 600) + '&q=70'; }
   function renderHome() {
     var bs = branches(), sv = services(), open = bs.filter(openToday)[0], nb = bs.map(nextFree).filter(Boolean).sort(function (a, b) { return (a.date + a.times[0]) < (b.date + b.times[0]) ? -1 : 1; })[0];
-    var h = '<section class="hero"><div class="wrap"><div class="rv">' +
-      '<div class="eyebrow">' + t('heroEy') + '</div><h1>' + t('heroH') + '</h1><p class="lead">' + t('heroP') + '</p>' +
-      '<div class="cta"><button class="btn btn-pri" data-book>' + ICON.book + t('bookNow') + '</button><a class="btn btn-ghost" href="tel:' + C.phone + '">' + ICON.phone + t('call') + '</a></div>' +
-      '<div class="facts"><span class="pill"><span class="dot"' + (open ? '' : ' style="background:var(--mute);box-shadow:none"') + '></span>' + (open ? t('openToday') + ': <b>' + L(open) + '</b>' : t('closedToday')) + '</span>' +
-      '<span class="pill">' + t('fromP') + ' <b>' + money(svc('consult').price) + '</b></span><span class="pill">' + t('sterile') + '</span></div></div>' +
-      '<div class="stage rv"><div class="halo"></div><div class="ring"></div><div class="ring r2"></div>' + gem('gem') +
-      '<div class="float f1 glass"><small class="mute">' + t('nextSlots') + '</small><b>' + (nb ? dateLabel(nb.date, true) : '') + '</b><div class="slots">' + (nb ? nb.times.map(function (x) { return '<span>' + tm(x) + '</span>'; }).join('') : '') + '</div></div>' +
-      '<div class="float f2 glass"><b>' + t('planFirst') + '</b><small class="mute">' + t('planFirstS') + '</small></div></div></div></section>';
-    h += '<div class="wrap quick rv"><div class="box glass"><div class="field"><label for="qB">' + t('branch') + '</label><select id="qB">' + bs.map(function (b) { return '<option value="' + b.id + '">' + esc(L(b)) + '</option>'; }).join('') + '</select></div>' +
-      '<div class="field"><label for="qS">' + t('service') + '</label><select id="qS">' + sv.map(function (s) { return '<option value="' + s.id + '">' + esc(L(s)) + '</option>'; }).join('') + '</select></div>' +
-      '<div class="field"><label>' + t('nextSlots') + '</label><div class="pill" id="qN" style="height:50px;border-radius:16px;justify-content:center"></div></div>' +
-      '<button class="btn btn-pri" id="qGo">' + t('go') + '</button></div></div>';
-    h += '<section id="sec-services"><div class="wrap"><div class="rv"><div class="eyebrow">' + t('svcEy') + '</div><h2>' + t('svcH') + '</h2><p class="lead">' + t('svcP') + '</p></div>' +
-      '<div class="grid">' + sv.slice(0, 6).map(svcCard).join('') + '</div><div style="margin-top:16px"><button class="btn btn-ghost" data-go="services">' + t('services') + ' (' + nf(sv.length) + ')</button></div></div></section>';
-    h += '<section style="background:var(--bg2)"><div class="wrap"><div class="rv"><div class="eyebrow">' + t('firstEy') + '</div><h2>' + t('firstH') + '</h2></div><div class="steps">' +
-      [1, 2, 3, 4].map(function (i) { return '<div class="card rv"><h3>' + t('f' + i) + '</h3><p>' + t('f' + i + 'p') + '</p></div>'; }).join('') + '</div></div></section>';
-    h += '<section><div class="wrap"><div class="rv"><div class="eyebrow">' + t('techEy') + '</div><h2>' + t('techH') + '</h2></div><div class="tech">' +
-      [['shield', 1], ['xray', 2], ['scalpel', 3]].map(function (x) { return '<div class="card rv"><h3>' + ICON[x[0]] + t('t' + x[1]) + '</h3><p>' + t('t' + x[1] + 'p') + '</p></div>'; }).join('') + '</div></div></section>';
-    h += '<section id="sec-prices" style="background:var(--bg2)"><div class="wrap"><div class="rv"><div class="eyebrow">' + t('priceEy') + '</div><h2>' + t('priceH') + '</h2></div>' + priceTable() + '<p class="note">' + t('samplePrices') + '</p></div></section>';
-    h += '<section><div class="wrap doc"><div class="portrait rv"><img src="assets/img/icon.svg" alt=""><span>' + t('photoSlot') + '</span></div><div class="rv"><div class="eyebrow">' + t('docEy') + '</div><h2>' + L(C.doctor) + '</h2><p class="lead">' + L(C.doctor, 'title') + '</p><ul>' +
-      [2, 3, 4].map(function (i) { return '<li>' + t('d' + i) + '</li>'; }).join('') + '</ul><div class="cta" style="margin-top:18px"><button class="btn btn-pri" data-book>' + t('bookNow') + '</button></div></div></div></section>';
-    h += '<section id="sec-branches" style="background:var(--bg2)"><div class="wrap"><div class="rv"><div class="eyebrow">' + t('brEy') + '</div><h2>' + t('brH') + '</h2></div><div class="branches">' + bs.map(branchCard).join('') + '</div></div></section>';
-    h += '<section><div class="wrap"><div class="rv"><div class="eyebrow">' + t('faqEy') + '</div><h2>' + t('faqH') + '</h2></div><div class="faq">' +
-      [1, 2, 3, 4].map(function (i) { return '<details class="rv"><summary>' + t('q' + i) + '</summary><p>' + t('a' + i) + '</p></details>'; }).join('') + '</div></div></section>';
+    var h = '<section class="hero wrap"><h1 class="rv">' + t('heroH') + '</h1><p class="lead rv">' + t('heroP') + '</p>' +
+      '<div class="hcard rv"><img src="' + photo(C.hero, 1200) + '" alt="" fetchpriority="high">' +
+      '<div class="hpills"><span class="pill glass"><span class="dot"' + (open ? '' : ' style="background:var(--mute);box-shadow:none"') + '></span>' + (open ? t('openToday') + ' · ' + esc(L(open)) : t('closedToday')) + '</span></div>' +
+      '<div class="feature glass"><div class="t"><small>' + t('nextSlots') + '</small><b>' + (nb ? dateLabel(nb.date, true) + ' · ' + tm(nb.times[0]) : '—') + '</b></div><button class="btn btn-pri btn-sm" data-book>' + t('book') + '</button></div></div>' +
+      '<div class="cta rv"><button class="btn btn-pri" data-book>' + ICON.book + t('bookNow') + '</button><a class="btn btn-ghost" href="tel:' + C.phone + '">' + ICON.phone + t('call') + '</a></div></section>';
+    h += '<section class="sec wrap"><div class="sec-h"><h2>' + t('services') + '</h2><button class="lnk" data-go="services">' + t('all') + '</button></div><div class="grid">' + sv.slice(0, 4).map(svcCard).join('') + '</div></section>';
+    h += '<section class="sec wrap"><div class="sec-h"><h2>' + t('brH') + '</h2></div><div class="branches">' + bs.map(branchCard).join('') + '</div></section>';
     h += footer();
     $('#v-home').innerHTML = h;
-    var q = function () { var b = br($('#qB').value), n = nextFree(b); $('#qN').textContent = n ? dateLabel(n.date) + ' · ' + tm(n.times[0]) : '—'; };
-    $('#qB').addEventListener('change', q); q();
-    $('#qGo').addEventListener('click', function () { startBooking({ branch: $('#qB').value, service: $('#qS').value, step: 3 }); });
   }
   function svcCard(s) {
-    return '<button class="card svc rv" data-book-svc="' + s.id + '"><span class="ic">' + (ICON.svc[s.ic] || '') + '</span><h3>' + esc(L(s)) + '</h3><p>' + esc(L(s, 'd')) + '</p>' +
-      '<span class="pr"><span>' + (s.fixed ? t('fixed') : t('from')) + '</span><b>' + money(s.price) + '</b></span></button>';
+    return '<button class="card svc rv" data-book-svc="' + s.id + '"><span class="ph"><img src="' + photo(s.img) + '" alt="" loading="lazy"></span><span class="tx"><b>' + esc(L(s)) + '</b><span class="pr">' + (s.fixed ? '' : t('from') + ' ') + '<em>' + money(s.price) + '</em></span></span></button>';
   }
   function priceTable() { return '<table class="ptable rv"><thead><tr><th>' + t('svcCol') + '</th><th>' + t('priceCol') + '</th></tr></thead><tbody>' + services().map(function (s) { return '<tr><td>' + esc(L(s)) + '</td><td>' + money(s.price) + '</td></tr>'; }).join('') + '</tbody></table>'; }
   function branchCard(b) {
     var o = openToday(b);
-    return '<div class="card branch rv"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3>' + esc(L(b)) + '</h3><span class="open ' + (o ? 'y' : 'n') + '">' + (o ? t('openToday') : t('closedToday')) + '</span></div>' +
-      '<p class="addr">' + esc(L(b, 'addr')) + '</p><div class="days">' + [6, 0, 1, 2, 3, 4, 5].map(function (d) { return '<span class="' + (b.days.indexOf(d) > -1 ? 'on' : '') + '">' + dayName(d) + '</span>'; }).join('') + '</div>' +
-      '<div class="mute" style="display:flex;gap:8px;align-items:center">' + ICON.clock.replace('<svg', '<svg style="width:18px;height:18px"') + tm(b.from) + ' – ' + tm(b.to) + '</div>' +
+    return '<div class="card branch rv"><div class="bh"><h3>' + esc(L(b)) + '</h3><span class="open ' + (o ? 'y' : 'n') + '">' + (o ? t('openToday') : t('closedToday')) + '</span></div>' +
+      '<p class="mute">' + b.days.map(dayName).join('، ') + ' · ' + tm(b.from) + ' – ' + tm(b.to) + '</p>' +
       '<div class="row"><button class="btn btn-pri btn-sm" data-book-br="' + b.id + '">' + t('bookHere') + '</button><a class="btn btn-ghost btn-sm" href="' + b.map + '" target="_blank" rel="noopener">' + ICON.pin + t('dirs') + '</a></div></div>';
   }
   function footer() {
     return '<footer class="foot"><div class="wrap"><img class="lt-only" src="assets/img/logo-vertical' + (root.dataset.mode === 'dark' ? '-dark' : '') + '.svg" alt="عيادة الماسة لطب الأسنان">' +
-      '<div>' + L(C.doctor) + ' · ' + L(C.doctor, 'title') + '</div><div>' + branches().map(function (b) { return esc(L(b)); }).join(' · ') + '</div>' +
-      '<div class="demo">' + t('demo') + '</div></div></footer>';
+      '<div>' + L(C.doctor) + '</div><div class="demo">' + t('demo') + '</div></div></footer>';
   }
 
   /* ---------- SERVICES ---------- */
   function renderServices() {
-    $('#v-services').innerHTML = '<div class="wrap phead"><div class="eyebrow">' + t('svcEy') + '</div><h2>' + t('svcH') + '</h2><p class="lead">' + t('svcP') + '</p>' +
-      '<div class="grid">' + services().map(svcCard).join('') + '</div><p class="note">' + t('samplePrices') + '</p></div>' +
-      '<section><div class="wrap"><div class="eyebrow">' + t('priceEy') + '</div><h2>' + t('priceH') + '</h2>' + priceTable() + '</div></section>' + footer();
+    $('#v-services').innerHTML = '<section class="sec wrap phead"><div class="sec-h"><h2>' + t('services') + '</h2></div><div class="grid">' + services().map(svcCard).join('') + '</div><p class="note">' + t('samplePrices') + '</p></section>' + footer();
   }
 
   /* ---------- BOOKING ---------- */
@@ -290,7 +267,7 @@
       ok = !!BK.branch;
     } else if (s === 2) {
       title = t('chooseService');
-      body += '<p class="mute" style="margin:0 0 10px;font-size:14px">' + t('notSure') + '</p><div class="opts">' + services().map(function (x) { return '<button class="opt' + (BK.service === x.id ? ' on' : '') + '" data-k="service" data-v="' + x.id + '"><span class="t"><b>' + esc(L(x)) + '</b><small>' + (x.fixed ? t('fixed') : t('from')) + ' ' + money(x.price) + '</small></span></button>'; }).join('') + '</div>';
+      body += '<div class="opts">' + services().map(function (x) { return '<button class="opt' + (BK.service === x.id ? ' on' : '') + '" data-k="service" data-v="' + x.id + '"><img class="oimg" src="' + photo(x.img, 160) + '" alt=""><span class="t"><b>' + esc(L(x)) + '</b><small>' + (x.fixed ? t('fixed') : t('from')) + ' ' + money(x.price) + '</small></span></button>'; }).join('') + '</div>';
       ok = !!BK.service;
     } else if (s === 3) {
       title = t('chooseTime'); var b = br(BK.branch), days = '';
@@ -324,6 +301,7 @@
     else { openSheet(head, body, foot); $('#shT').dataset.k = 'book'; }
   }
   function readDetails() { BK.name = $('#bN').value.trim(); var ph = $('#bP').value.replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }).replace(/\D/g, ''); if (/^20\d{10}$/.test(ph)) ph = '0' + ph.slice(2); if (/^1\d{9}$/.test(ph)) ph = '0' + ph; BK.phone = ph; BK.first = $('#bF').checked; BK.note = $('#bT').value.trim(); }
+  $('#shB').addEventListener('input', function (e) { var f = e.target.closest('.field.bad'); if (f) { f.classList.remove('bad'); var er = f.querySelector('.err'); if (er) er.textContent = ''; } });
   function validDetails() {
     readDetails(); var good = true;
     var n = $('#fN'), p = $('#fP');
@@ -356,12 +334,9 @@
   var ST = { new: 'new', conf: 'ok', wait: 'wait', in: 'in', done: '', cancel: 'bad' };
   function renderAppts() {
     var mine = bookings().filter(function (b) { return b.src === 'web'; }).sort(function (a, b) { return (a.date + a.time) < (b.date + b.time) ? -1 : 1; });
-    var h = '<div class="wrap phead"><div class="eyebrow">' + t('rPatient') + '</div><h2>' + t('apptsH') + '</h2><p class="lead">' + t('apptsP') + '</p>';
-    h += '<div class="tiles"><button class="tile" data-book>' + ICON.book + '<span><b>' + t('bookNow') + '</b><small>' + t('notSure') + '</small></span></button>' +
-      '<button class="tile" id="tHist">' + ICON.file + '<span><b>' + t('history') + '</b><small>' + t('historyS') + '</small></span></button>' +
-      '<button class="tile" id="tAfter">' + ICON.care + '<span><b>' + t('after') + '</b><small>' + t('afterS') + '</small></span></button>' +
-      '<button class="tile" id="tPain">' + ICON.alert + '<span><b>' + t('urgent') + '</b><small>' + t('urgentS') + '</small></span></button></div>';
-    h += '<div class="appt" style="margin-top:22px">';
+    var h = '<div class="wrap phead"><div class="sec-h"><h2>' + t('apptsH') + '</h2></div>';
+    h += '<div class="qacts"><button id="tHist">' + ICON.file + '<span>' + t('history') + '</span></button><button id="tAfter">' + ICON.care + '<span>' + t('after') + '</span></button><button id="tPain">' + ICON.alert + '<span>' + t('urgent') + '</span></button></div>';
+    h += '<div class="appt" style="margin-top:18px">';
     if (!mine.length) h += '<div class="card empty"><img src="assets/img/icon.svg" alt=""><p>' + t('noAppts') + '</p><button class="btn btn-pri" data-book>' + t('bookNow') + '</button></div>';
     mine.forEach(function (b) {
       var x = svc(b.service), past = b.date < iso(new Date());

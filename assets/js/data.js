@@ -3,6 +3,10 @@ window.CLINIC = {
   // Demo: WhatsApp and calls go to the developer's number. Switch to the clinic's number before going live.
   whatsapp: '201021248809',
   phone: '+201021248809',
+  // Sample photos (Unsplash License), teeth and clinic only. Replace with the clinic's own photos.
+  imgBase: 'https://images.unsplash.com/photo-',
+  hero: '1629909613654-28e377c37b09',
+  room: '1598256989800-fe5f95da9787',
   doctor: {
     ar: 'د. محمد يحيى زكريا', en: 'Dr. Mohamed Yehia Zakaria',
     titleAr: 'أخصائي طب وجراحة الفم والأسنان', titleEn: 'Oral & Dental Surgery Specialist'
@@ -17,23 +21,23 @@ window.CLINIC = {
   ],
   // Sample prices in EGP ("from"). Final price after the check-up.
   services: [
-    { id: 'consult', ic: 'consult', ar: 'كشف واستشارة', en: 'Check-up & consultation', price: 150, fixed: true, min: 20,
+    { id: 'consult', img: '1698749778813-ad5f2814e50f', ic: 'consult', ar: 'كشف واستشارة', en: 'Check-up & consultation', price: 150, fixed: true, min: 20,
       dAr: 'فحص كامل للفم وخطة علاج مكتوبة بالسعر قبل ما تبدأ.', dEn: 'A full mouth exam and a written treatment plan with prices before you start.' },
-    { id: 'filling', ic: 'filling', ar: 'حشو تجميلي', en: 'Tooth-coloured filling', price: 400, min: 40,
+    { id: 'filling', img: '1777793389944-f7165259a05c', ic: 'filling', ar: 'حشو تجميلي', en: 'Tooth-coloured filling', price: 400, min: 40,
       dAr: 'حشو بلون السنة، جلسة واحدة غالبًا.', dEn: 'A filling that matches your tooth, usually one visit.' },
-    { id: 'rootcanal', ic: 'root', ar: 'علاج عصب', en: 'Root canal treatment', price: 900, min: 60,
+    { id: 'rootcanal', img: '1777445374290-eedda5be8e5b', ic: 'root', ar: 'علاج عصب', en: 'Root canal treatment', price: 900, min: 60,
       dAr: 'علاج العصب بأدوات دوّارة وأشعة رقمية، من جلسة لـ ٣ جلسات.', dEn: 'Rotary files and digital X-ray, one to three visits.' },
-    { id: 'surgery', ic: 'surgery', ar: 'خلع جراحي وضرس العقل', en: 'Surgical extraction & wisdom teeth', price: 700, min: 45,
+    { id: 'surgery', img: '1771442873038-dda05b6ca447', ic: 'surgery', ar: 'خلع جراحي وضرس العقل', en: 'Surgical extraction & wisdom teeth', price: 700, min: 45,
       dAr: 'تخصص الدكتور الأساسي: خلع مريح بتخدير موضعي وتعليمات مكتوبة بعدها.', dEn: "The doctor's main specialty: a calm extraction under local anaesthesia, with written aftercare." },
-    { id: 'cleaning', ic: 'clean', ar: 'تنظيف وتلميع', en: 'Scaling & polishing', price: 300, min: 30,
+    { id: 'cleaning', img: '1606811856475-5e6fcdc6e509', ic: 'clean', ar: 'تنظيف وتلميع', en: 'Scaling & polishing', price: 300, min: 30,
       dAr: 'إزالة الجير والتصبغات بالموجات فوق الصوتية.', dEn: 'Ultrasonic removal of tartar and stains.' },
-    { id: 'whitening', ic: 'white', ar: 'تبييض الأسنان', en: 'Teeth whitening', price: 1500, min: 60,
+    { id: 'whitening', img: '1763048819607-ea55217cff34', ic: 'white', ar: 'تبييض الأسنان', en: 'Teeth whitening', price: 1500, min: 60,
       dAr: 'تبييض في العيادة تحت إشراف الدكتور.', dEn: 'In-clinic whitening supervised by the doctor.' },
-    { id: 'crowns', ic: 'crown', ar: 'تركيبات وكراون', en: 'Crowns & bridges', price: 1200, min: 45,
+    { id: 'crowns', img: '1771442873035-474765b40ac6', ic: 'crown', ar: 'تركيبات وكراون', en: 'Crowns & bridges', price: 1200, min: 45,
       dAr: 'زيركون وبورسلين، بمقاس دقيق ولون طبيعي.', dEn: 'Zirconia and porcelain, precise fit and natural shade.' },
-    { id: 'implant', ic: 'implant', ar: 'زراعة الأسنان', en: 'Dental implants', price: 9000, min: 60,
+    { id: 'implant', img: '1593022356769-11f762e25ed9', ic: 'implant', ar: 'زراعة الأسنان', en: 'Dental implants', price: 9000, min: 60,
       dAr: 'زرعة ثابتة بدل السنة المفقودة، بعد أشعة وخطة كاملة.', dEn: 'A fixed replacement for a missing tooth, after X-rays and a full plan.' },
-    { id: 'kids', ic: 'kids', ar: 'أسنان الأطفال', en: "Children's dentistry", price: 200, min: 30,
+    { id: 'kids', img: '1777446523856-e7acffa844a7', ic: 'kids', ar: 'أسنان الأطفال', en: "Children's dentistry", price: 200, min: 30,
       dAr: 'زيارة هادية للطفل، وقاية وفلورايد وحشو لبني.', dEn: 'A calm visit for your child: prevention, fluoride and milk-tooth fillings.' }
   ],
   aftercare: [
