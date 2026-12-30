@@ -552,7 +552,8 @@
 
   /* ---------- reveal ---------- */
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' }) : null;
-  function reveal() { $$('.view.on .rv:not(.in)').forEach(function (el) { if (io) io.observe(el); else el.classList.add('in'); }); }
+  function reveal() { requestAnimationFrame(function () { var hgt = innerHeight; $$('.view.on .rv:not(.in)').forEach(function (el) { var r = el.getBoundingClientRect(); if (!io || (r.top < hgt && r.bottom > 0)) el.classList.add('in'); else io.observe(el); }); }); }
+  addEventListener('scroll', function () { if (reveal._t) return; reveal._t = setTimeout(function () { reveal._t = 0; var hgt = innerHeight; $$('.view.on .rv:not(.in)').forEach(function (el) { var r = el.getBoundingClientRect(); if (r.top < hgt && r.bottom > 0) el.classList.add('in'); }); }, 250); }, { passive: true });
 
   /* ---------- settings, mode, language ---------- */
   function paintMode() { var dk = root.dataset.mode === 'dark'; $('#modeBtn').innerHTML = dk ? ICON.sun : ICON.moon; $('meta[name=theme-color]').content = dk ? '#0A1A2B' : '#F4FAFC'; }
